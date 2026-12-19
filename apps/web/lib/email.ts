@@ -35,7 +35,8 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
-    console.warn('[email] RESEND_API_KEY not set - skipping send:', input.subject);
+    // No subject: alert subjects carry the visitor's name.
+    console.warn('[email] RESEND_API_KEY not set - skipping send');
     return { sent: false, skipped: 'RESEND_API_KEY not configured' };
   }
 
@@ -57,15 +58,23 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
     });
 
     if (!res.ok) {
-      const detail = await res.text();
-      console.error('[email] Resend rejected send:', res.status, detail);
+      // Log the status and Resend's error name only. The message text can
+      // echo recipient addresses.
+      let kind = 'unknown';
+      try {
+        const body = (await res.json()) as { name?: unknown };
+        if (typeof body?.name === 'string') kind = body.name;
+      } catch {
+        // not JSON; keep 'unknown'
+      }
+      console.error('[email] Resend rejected send:', res.status, kind);
       return { sent: false, error: `Resend ${res.status}` };
     }
 
     const data = (await res.json()) as { id?: string };
     return { sent: true, id: data.id };
   } catch (err) {
-    console.error('[email] send failed:', err);
+    console.error('[email] send failed:', err instanceof Error ? err.name : 'unknown');
     return { sent: false, error: err instanceof Error ? err.message : 'unknown' };
   }
 }
