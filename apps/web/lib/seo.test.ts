@@ -65,4 +65,11 @@ describe('per-page canonical URLs', () => {
     expect(urls).toEqual(canonicals.sort());
     for (const u of urls) expect(u.startsWith('https://www.epyccs.com/')).toBe(true);
   });
+
+  it('sitemap strings match the rendered canonical strings exactly', () => {
+    const locs = sitemap().map((e) => e.url);
+    expect(locs).toContain('https://www.epyccs.com'); // home: no trailing slash, as Next renders it
+    expect(locs).toContain('https://www.epyccs.com/about');
+    expect(locs).not.toContain('https://www.epyccs.com/');
+  });
 });

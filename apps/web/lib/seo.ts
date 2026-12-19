@@ -29,9 +29,12 @@ export const PUBLIC_PAGES: ReadonlyArray<{
   { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
 ];
 
-/** Absolute URL for a site path. The home page is the bare origin with "/". */
+/**
+ * Absolute URL for a site path. The home page is the bare origin with no
+ * trailing slash, the same string Next.js renders in its canonical tag.
+ */
 export function absoluteUrl(path: string): string {
-  return new URL(path, SITE_URL).toString();
+  return path === '/' ? SITE_URL : `${SITE_URL}${path}`;
 }
 
 type OpenGraph = NonNullable<Metadata['openGraph']>;
