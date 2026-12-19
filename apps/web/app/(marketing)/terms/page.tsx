@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'EPYC Courier Service terms of service. Read our terms and conditions for using our courier delivery services.',
+  ...pageSeo('/terms', {
+    title: 'Terms of Service | EPYC Courier Service',
+    description: 'EPYC Courier Service terms of service. Read our terms and conditions for using our courier delivery services.',
+  }),
 };
 
 export default function TermsPage() {

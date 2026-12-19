@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Clock, MessageSquare } from 'lucide-react';
 import ContactForm from '@/components/public/ContactForm';
@@ -6,6 +7,10 @@ import ContactForm from '@/components/public/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description: 'Contact EPYC Courier Service. Call (818) 217-0070 for 24/7 same-day delivery in Southern California. Email admin@epyccs.com.',
+  ...pageSeo('/contact', {
+    title: 'Contact Us | EPYC Courier Service',
+    description: 'Contact EPYC Courier Service. Call (818) 217-0070 for 24/7 same-day delivery in Southern California. Email admin@epyccs.com.',
+  }),
 };
 
 export default function ContactPage() {

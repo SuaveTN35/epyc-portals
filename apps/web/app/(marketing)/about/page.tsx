@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import {
   Shield,
@@ -16,6 +17,10 @@ import {
 export const metadata: Metadata = {
   title: 'About Us',
   description: 'Learn about EPYC Courier Service — Southern California\'s most reliable same-day courier. HIPAA compliant, licensed, bonded, and insured.',
+  ...pageSeo('/about', {
+    title: 'About Us | EPYC Courier Service',
+    description: 'Learn about EPYC Courier Service — Southern California\'s most reliable same-day courier. HIPAA compliant, licensed, bonded, and insured.',
+  }),
 };
 
 export default function AboutPage() {
