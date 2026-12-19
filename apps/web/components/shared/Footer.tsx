@@ -9,13 +9,20 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <Image
-              src="/images/logo-white.png"
-              alt="EPYC Courier Service"
-              width={140}
-              height={93}
-              className="h-12 w-auto mb-4"
-            />
+            {/* logo.png has an opaque background and there is no white
+                version, so the color logo sits on a small white badge. */}
+            <div
+              data-testid="footer-logo-badge"
+              className="inline-block bg-white rounded-lg p-1.5 mb-4"
+            >
+              <Image
+                src="/images/logo.png"
+                alt="EPYC Courier Service"
+                width={140}
+                height={93}
+                className="h-12 w-auto"
+              />
+            </div>
             <p className="text-gray-400 mb-4">
               Southern California's most reliable same-day courier service. Medical, legal, and commercial delivery.
             </p>
