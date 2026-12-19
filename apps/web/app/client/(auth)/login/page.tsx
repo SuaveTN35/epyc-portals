@@ -14,7 +14,13 @@ function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Set when /auth/callback could not use a sign-up verification link.
+  const linkError = searchParams.get('error');
+  const [error, setError] = useState<string | null>(
+    linkError === 'verification_failed' || linkError === 'missing_code'
+      ? 'That email link did not work. It may have expired or already been used. Try signing in below, or call (818) 217-0070.'
+      : null
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

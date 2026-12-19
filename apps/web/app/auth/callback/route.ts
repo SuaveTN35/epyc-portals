@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { loginPathFor } from '@/lib/auth-redirects';
 
 /**
  * Email verification landing point.
@@ -24,7 +25,8 @@ export async function GET(request: NextRequest) {
     if (isPasswordReset) {
       return NextResponse.redirect(`${origin}/auth/forgot-password?error=expired`);
     }
-    return NextResponse.redirect(`${origin}/driver/login?error=missing_code`);
+    // A customer's failed link goes to the client sign-in page, not the driver one.
+    return NextResponse.redirect(`${origin}${loginPathFor(next)}?error=missing_code`);
   }
 
   const supabase = await createClient();
@@ -35,7 +37,7 @@ export async function GET(request: NextRequest) {
     if (isPasswordReset) {
       return NextResponse.redirect(`${origin}/auth/forgot-password?error=expired`);
     }
-    return NextResponse.redirect(`${origin}/driver/login?error=verification_failed`);
+    return NextResponse.redirect(`${origin}${loginPathFor(next)}?error=verification_failed`);
   }
 
   const {
@@ -43,7 +45,7 @@ export async function GET(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return NextResponse.redirect(`${origin}/driver/login`);
+    return NextResponse.redirect(`${origin}${loginPathFor(next)}`);
   }
 
   if (isPasswordReset) {
