@@ -133,6 +133,24 @@ describe('request emails', () => {
     expect(/[\r\n]/.test(e.subject)).toBe(false);
   });
 
+  it('driver acknowledgement carries the approved wording and nothing else in the body', () => {
+    const approved =
+      "Thank you for applying to drive with EPYC Courier Service. We have your application and will contact you after we review it. If you haven't sent a resume, please reply with one.";
+    const ack = applicantAcknowledgement();
+    expect(ack.text).toBe(`Hello,
+
+${approved}
+
+Epyc Courier Service
+UDIG Solutions Inc. dba Epyc Courier Service
+Los Angeles, CA | (818) 217-0070 | epyccs.com`);
+    // HTML body: greeting, the approved paragraph (apostrophe escaped), sign-off.
+    expect(ack.html).toContain(approved.replace("'", '&#39;'));
+    expect(ack.html).not.toContain('What happens next');
+    expect(ack.html).not.toContain('documents came through');
+    expect(/[–—‘’“”…]/.test(ack.text + ack.html + ack.subject)).toBe(false);
+  });
+
   it('contact alert includes the message', () => {
     const e = opsNewContactMessage({ fullName: 'Sam', email: 's@x.com', phone: null, subject: 'Support', message: 'Hello there', saved: true });
     expect(e.text).toContain('Hello there');

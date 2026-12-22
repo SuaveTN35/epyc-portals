@@ -12,6 +12,14 @@ const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 /** Where internal notifications land. */
 export const OPS_INBOX = process.env.EPYC_OPS_EMAIL || 'admin@epyccs.com';
 
+/**
+ * Where an applicant's reply to their confirmation lands. The confirmation
+ * asks for a resume by reply, and MAIL_FROM is a noreply address, so replies
+ * must be routed to a mailbox someone reads. rico@epyccs.com is a Google
+ * Workspace mailbox confirmed receiving mail on 2026-12-21.
+ */
+export const APPLICANT_REPLY_TO = process.env.EPYC_APPLICANT_REPLY_TO || 'rico@epyccs.com';
+
 /** Verified sending identity. Must match a domain verified in Resend. */
 export const MAIL_FROM =
   process.env.EPYC_MAIL_FROM || 'Epyc Courier Service <noreply@epyccs.com>';
@@ -97,36 +105,25 @@ function shell(bodyHtml: string): string {
  * The route is public and this goes to the address the visitor typed, so it
  * carries fixed text only, no visitor input (same rule as the request and
  * contact acknowledgements).
+ *
+ * The body is the wording Rico approved on 2026-12-21. It asks the applicant
+ * to reply with a resume, so the route sends it with replyTo set to
+ * APPLICANT_REPLY_TO (a monitored inbox), never the noreply sender.
  */
+export const APPLICANT_ACK_BODY =
+  "Thank you for applying to drive with EPYC Courier Service. We have your application and will contact you after we review it. If you haven't sent a resume, please reply with one.";
+
 export function applicantAcknowledgement() {
   const html = shell(`
     <p style="margin:0 0 14px;">Hello,</p>
-    <p style="margin:0 0 14px;">We received your driver application and your documents came through. Thank you for applying to drive with Epyc.</p>
-    <p style="margin:0 0 8px;font-weight:600;">What happens next</p>
-    <ol style="margin:0 0 16px;padding-left:20px;">
-      <li style="margin-bottom:6px;">A member of our team reviews your application and documents.</li>
-      <li style="margin-bottom:6px;">We call you to confirm your vehicle, insurance, and availability.</li>
-      <li style="margin-bottom:6px;">If it is a fit, we send a contractor agreement and a background check authorization.</li>
-      <li>Once those clear, we assign your first route.</li>
-    </ol>
-    <p style="margin:0 0 14px;">You should hear from us within two business days. If you have not heard back by then, call or text Rico directly at
-      <a href="tel:8182170070" style="color:${BRAND_GREEN};font-weight:600;text-decoration:none;">(818) 217-0070</a>.</p>
-    <p style="margin:0;">Thanks for your interest,<br><strong>Epyc Courier Service</strong></p>
+    <p style="margin:0 0 14px;">${escapeHtml(APPLICANT_ACK_BODY)}</p>
+    <p style="margin:0;"><strong>Epyc Courier Service</strong></p>
   `);
 
   const text = `Hello,
 
-We received your driver application and your documents came through. Thank you for applying to drive with Epyc.
+${APPLICANT_ACK_BODY}
 
-What happens next:
-1. A member of our team reviews your application and documents.
-2. We call you to confirm your vehicle, insurance, and availability.
-3. If it is a fit, we send a contractor agreement and a background check authorization.
-4. Once those clear, we assign your first route.
-
-You should hear from us within two business days. If you have not heard back by then, call or text Rico directly at (818) 217-0070.
-
-Thanks for your interest,
 Epyc Courier Service
 UDIG Solutions Inc. dba Epyc Courier Service
 Los Angeles, CA | (818) 217-0070 | epyccs.com`;

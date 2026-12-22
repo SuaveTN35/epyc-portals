@@ -5,6 +5,7 @@ import {
   applicantAcknowledgement,
   opsNewApplicationAlert,
   OPS_INBOX,
+  APPLICANT_REPLY_TO,
 } from '@/lib/email';
 import { getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
 import { checkDurableRateLimit } from '@/lib/server/durable-rate-limit';
@@ -84,7 +85,8 @@ export async function POST(request: NextRequest) {
       subject: ack.subject,
       html: ack.html,
       text: ack.text,
-      replyTo: OPS_INBOX,
+      // The confirmation asks for a resume by reply; send replies to a read inbox.
+      replyTo: APPLICANT_REPLY_TO,
     }),
     sendEmail({
       to: OPS_INBOX,
