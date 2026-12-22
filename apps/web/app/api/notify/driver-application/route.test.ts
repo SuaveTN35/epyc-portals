@@ -50,11 +50,12 @@ describe('POST /api/notify/driver-application', () => {
     );
   });
 
-  it('ops alert still goes to the ops inbox with reply-to the applicant', async () => {
+  it('ops alert goes to rico@epyccs.com (P-732) with reply-to the applicant', async () => {
     const { POST } = await import('./route');
     await POST(req(body));
-    const toOps = sendEmail.mock.calls.map((c) => c[0]).find((m) => m.to === 'admin@epyccs.com');
+    const toOps = sendEmail.mock.calls.map((c) => c[0]).find((m) => m.to === 'rico@epyccs.com' && m.replyTo === 'applicant@example.com');
     expect(toOps).toBeDefined();
+    expect(sendEmail.mock.calls.map((c) => c[0].to)).not.toContain('admin@epyccs.com');
     expect(toOps.replyTo).toBe('applicant@example.com');
   });
 });

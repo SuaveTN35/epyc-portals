@@ -13,6 +13,14 @@ const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 export const OPS_INBOX = process.env.EPYC_OPS_EMAIL || 'admin@epyccs.com';
 
 /**
+ * Where new driver application alerts land. Rico's call on 2026-12-21 (P-732):
+ * these go to rico@epyccs.com, not the general ops inbox, because admin@ was
+ * not being read. Delivery requests and contact messages stay on OPS_INBOX.
+ */
+export const APPLICANT_ALERT_INBOX =
+  process.env.EPYC_APPLICANT_ALERT_EMAIL || 'rico@epyccs.com';
+
+/**
  * Where an applicant's reply to their confirmation lands. The confirmation
  * asks for a resume by reply, and MAIL_FROM is a noreply address, so replies
  * must be routed to a mailbox someone reads. rico@epyccs.com is a Google

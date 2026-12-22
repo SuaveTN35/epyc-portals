@@ -198,7 +198,9 @@ Migration: `packages/supabase/migrations/20261028000300_sms_alerts.sql`.
 - Spam guard: hidden honeypot field and 5 submissions per 10 minutes per IP.
 - Needs migration `packages/supabase/migrations/20261118000000_public_requests.sql` and these
   env vars: `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` (domain epyccs.com verified in Resend),
-  optional `EPYC_OPS_EMAIL` (default admin@epyccs.com) and `EPYC_MAIL_FROM`.
+  optional `EPYC_OPS_EMAIL` (default admin@epyccs.com) and `EPYC_MAIL_FROM`,
+  `EPYC_APPLICANT_ALERT_EMAIL` (new driver application alerts, default rico@epyccs.com) and
+  `EPYC_APPLICANT_REPLY_TO` (reply-to on the applicant confirmation, default rico@epyccs.com).
 
 The driver application (`/driver/register`) also asks about cargo van access, courier experience
 and availability, and takes an optional resume (PDF or photo, stored under `resumes/` in the

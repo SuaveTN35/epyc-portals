@@ -4,7 +4,7 @@ import {
   sendEmail,
   applicantAcknowledgement,
   opsNewApplicationAlert,
-  OPS_INBOX,
+  APPLICANT_ALERT_INBOX,
   APPLICANT_REPLY_TO,
 } from '@/lib/email';
 import { getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
@@ -16,7 +16,7 @@ import { VAN_ACCESS, EXPERIENCE, AVAILABILITY, labelFor } from '@/lib/public-req
  * Fired right after a driver application is submitted.
  *
  * Sends two emails: an acknowledgement to the applicant so they are never left
- * guessing, and an alert to the ops inbox so the application is seen the same day.
+ * guessing, and an alert to APPLICANT_ALERT_INBOX (rico@epyccs.com) so the application is seen the same day.
  *
  * Deliberately never returns a failure that the caller would surface as a
  * submission error. The application itself is already saved; email is best effort.
@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
       replyTo: APPLICANT_REPLY_TO,
     }),
     sendEmail({
-      to: OPS_INBOX,
+      to: APPLICANT_ALERT_INBOX,
       subject: alert.subject,
       html: alert.html,
       text: alert.text,
