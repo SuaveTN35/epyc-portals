@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Accessibility',
   description:
     'EPYC Courier Service accessibility statement. Our goal for epyccs.com, what we have done, and how to reach us if something does not work for you.',
+  ...pageSeo('/accessibility', {
+    title: 'Accessibility | EPYC Courier Service',
+    description: 'EPYC Courier Service accessibility statement. Our goal for epyccs.com, what we have done, and how to reach us if something does not work for you.',
+  }),
 };
 
 export default function AccessibilityPage() {

@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'EPYC Courier Service privacy policy. Learn how we collect, use, and protect your personal information.',
+  ...pageSeo('/privacy', {
+    title: 'Privacy Policy | EPYC Courier Service',
+    description: 'EPYC Courier Service privacy policy. Learn how we collect, use, and protect your personal information.',
+  }),
 };
 
 export default function PrivacyPage() {

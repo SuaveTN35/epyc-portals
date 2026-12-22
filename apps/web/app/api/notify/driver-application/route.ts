@@ -98,8 +98,8 @@ export async function POST(request: NextRequest) {
   ]);
 
   if (!applicantResult.sent || !opsResult.sent) {
+    // No applicant email or name in the log.
     console.error('[notify/driver-application] delivery incomplete', {
-      email: payload.email,
       applicant: applicantResult,
       ops: opsResult,
     });

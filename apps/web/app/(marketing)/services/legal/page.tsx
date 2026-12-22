@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import {
   FileText,
@@ -17,17 +18,14 @@ export const metadata: Metadata = {
   title: 'Legal Courier Service Los Angeles',
   description: 'Professional legal courier service in Southern California. Same-day court filings, process service, proof of service documentation. Trusted by law firms.',
   keywords: ['legal courier Los Angeles', 'court filing service', 'process service', 'same day legal delivery', 'law firm courier', 'proof of service'],
-  alternates: { canonical: '/services/legal' },
-  openGraph: {
-    title: 'Legal Courier Service Los Angeles | EPYC Courier Service',
-    description: 'Same-day court filings, process service, and legal document delivery across Southern California with proof of service.',
-    url: 'https://www.epyccs.com/services/legal',
-    type: 'website',
-  },
   twitter: {
     title: 'Legal Courier Service Los Angeles | EPYC Courier Service',
     description: 'Same-day court filings, process service, and legal document delivery across Southern California.',
   },
+  ...pageSeo('/services/legal', {
+    title: 'Legal Courier Service Los Angeles | EPYC Courier Service',
+    description: 'Same-day court filings, process service, and legal document delivery across Southern California with proof of service.',
+  }),
 };
 
 export default function LegalServicePage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import {
   Truck,
@@ -17,11 +18,10 @@ import {
 export const metadata: Metadata = {
   title: 'Careers — Drive With EPYC',
   description: 'Join EPYC Courier Service as an independent courier driver in Los Angeles. Medical routes $45-$65/delivery. STAT rush $65-$85. Free HIPAA training. Weekly pay.',
-  openGraph: {
+  ...pageSeo('/careers', {
     title: 'Drive With EPYC — Independent Courier Drivers Wanted',
     description: 'Medical courier and same-day delivery drivers earning $800-$1,500/week in Los Angeles. Not a gig app — routes assigned directly to you.',
-    url: 'https://epyccs.com/careers',
-  },
+  }),
 };
 
 const jobPostingSchema = {

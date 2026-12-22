@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { verifyEmailRedirectTo } from '@/lib/auth-redirects';
 import { Mail, Lock, User, Phone, Building2, ArrowRight, Loader2, Package, CheckCircle } from 'lucide-react';
 
 function RegisterForm() {
@@ -51,6 +52,9 @@ function RegisterForm() {
       email: formData.email,
       password: formData.password,
       options: {
+        // Through /auth/callback, so the verified customer lands signed in
+        // on the client portal instead of the home page.
+        emailRedirectTo: verifyEmailRedirectTo(window.location.origin, 'client'),
         data: {
           full_name: formData.full_name,
           phone: formData.phone,

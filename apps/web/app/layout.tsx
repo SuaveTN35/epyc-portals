@@ -13,13 +13,12 @@ export const metadata: Metadata = {
   description: "Southern California's trusted same-day courier service. Medical specimen delivery, legal documents, commercial packages. HIPAA compliant, GPS tracking, proof of delivery.",
   keywords: ['courier service Los Angeles', 'same day delivery Southern California', 'medical courier', 'legal courier', 'HIPAA compliant delivery'],
   authors: [{ name: 'EPYC Courier Service' }],
-  alternates: {
-    canonical: '/',
-  },
+  // No canonical or og:url here: a value in the root layout is inherited by
+  // every page and told search engines each page was a copy of the home page.
+  // Each public page sets its own through pageSeo() in lib/seo.ts.
   openGraph: {
     title: 'EPYC Courier Service | 24/7 Same-Day Delivery',
     description: "Southern California's trusted same-day courier service. Medical, legal, and commercial delivery.",
-    url: 'https://www.epyccs.com',
     siteName: 'EPYC Courier Service',
     locale: 'en_US',
     type: 'website',

@@ -17,7 +17,16 @@ import {
   Calendar,
   Zap,
 } from 'lucide-react';
+import type { Metadata } from 'next';
 import DeliveryRequestForm from '@/components/public/DeliveryRequestForm';
+import { pageSeo } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  ...pageSeo('/', {
+    title: 'EPYC Courier Service | 24/7 Same-Day Delivery',
+    description: "Southern California's trusted same-day courier service. Medical, legal, and commercial delivery.",
+  }),
+};
 
 export default function HomePage() {
   return (

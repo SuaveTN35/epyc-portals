@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Phone } from 'lucide-react';
 import DeliveryRequestForm from '@/components/public/DeliveryRequestForm';
 
@@ -6,6 +7,10 @@ export const metadata: Metadata = {
   title: 'Request a Delivery',
   description:
     'Request a same-day medical, legal, or commercial delivery anywhere in Southern California. No account needed. A dispatcher calls you back with the price.',
+  ...pageSeo('/request-delivery', {
+    title: 'Request a Delivery | EPYC Courier Service',
+    description: 'Request a same-day medical, legal, or commercial delivery anywhere in Southern California. No account needed. A dispatcher calls you back with the price.',
+  }),
 };
 
 export default function RequestDeliveryPage() {

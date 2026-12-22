@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { verifyEmailRedirectTo } from '@/lib/auth-redirects';
 import { Mail, Lock, User, Phone, ArrowRight, Loader2, Car, CheckCircle, Camera, CreditCard, Upload, X } from 'lucide-react';
 import { uploadDriverDocument, isImageFile, isPdfFile } from '@/lib/upload-client';
 import { VAN_ACCESS, EXPERIENCE, AVAILABILITY } from '@/lib/public-requests';
@@ -177,7 +178,7 @@ function RegisterForm() {
         options: {
           // Send the verification link back through our callback so a verified
           // driver lands on onboarding instead of the marketing home page.
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/driver/onboarding`,
+          emailRedirectTo: verifyEmailRedirectTo(window.location.origin, 'driver'),
           data: {
             full_name: formData.full_name,
             phone: formData.phone,

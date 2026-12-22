@@ -242,11 +242,18 @@ export default function DriverOnboardingPage() {
     }
 
     // Documents are complete; the application moves to background-check screening.
-    await supabase
-      .from('driver_applications')
-      .update({ status: 'screening', updated_at: new Date().toISOString() })
-      .eq('profile_id', user.id)
-      .in('status', ['pending_review', 'contacted']);
+    // A direct update from the browser is refused by RLS (staff-only), so the
+    // server route does it for this user's own application.
+    try {
+      const statusRes = await fetch('/api/driver/application/documents-complete', { method: 'POST' });
+      if (!statusRes.ok) {
+        // The drivers row is saved; dispatch can still see the profile. Log the
+        // status code only (no applicant data) so a failure is not silent.
+        console.error('Application status update failed:', statusRes.status);
+      }
+    } catch {
+      console.error('Application status update failed: network error');
+    }
 
     // Redirect to driver dashboard
     router.push('/driver/jobs');
@@ -283,7 +290,7 @@ export default function DriverOnboardingPage() {
           {steps.map((s, index) => (
             <div key={s.id} className="flex items-center">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${
                   index <= currentStepIndex
                     ? 'bg-epyc-primary text-white'
                     : 'bg-gray-200 text-gray-400'
@@ -293,7 +300,7 @@ export default function DriverOnboardingPage() {
               </div>
               {index < steps.length - 1 && (
                 <div
-                  className={`w-12 h-1 mx-1 ${
+                  className={`w-4 sm:w-12 h-1 mx-1 ${
                     index < currentStepIndex ? 'bg-epyc-primary' : 'bg-gray-200'
                   }`}
                 />
